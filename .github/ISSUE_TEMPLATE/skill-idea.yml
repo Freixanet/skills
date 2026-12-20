@@ -1,0 +1,15 @@
+name: Skill idea
+description: Suggest a new skill or an improvement to an existing one.
+labels: [idea]
+body:
+  - type: textarea
+    id: job
+    attributes:
+      label: The job it should do
+      description: What would the agent do better, and for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How you do it today

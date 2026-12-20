@@ -1,0 +1,89 @@
+# Skills
+
+**English** · [Español](README.es.md)
+
+AI agent skills by [Marcos Freixanet](https://github.com/Freixanet). Each one is a focused, tested set of instructions that teaches an agent to do one job well.
+
+[![Validate](https://github.com/Freixanet/skills/actions/workflows/validate.yml/badge.svg)](https://github.com/Freixanet/skills/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-8A2BE2.svg)](https://agentskills.io)
+
+Skills follow the open [Agent Skills](https://agentskills.io) format, so they work in Claude Code, Claude.ai, Codex, Cursor, Gemini CLI and any other agent that reads `SKILL.md`.
+
+## Catalog
+
+<!-- catalog:start -->
+| Skill | What it does | Category | Version | Claude Code |
+| --- | --- | --- | --- | --- |
+| [`youtube-signal-filter`](skills/youtube-signal-filter) | Filtra vídeos y canales de YouTube por credibilidad, rigor y ejecutabilidad; separa señal real de clickbait y humo comercial. | learning | 1.0.0 | `/plugin install youtube-signal-filter --marketplace Freixanet/skills` |
+<!-- catalog:end -->
+
+## Install
+
+### Claude Code
+
+Install any skill in one step (Claude Code 2.1.275 or later):
+
+```text
+/plugin install <skill-name> --marketplace Freixanet/skills
+```
+
+On older versions, add the marketplace first:
+
+```text
+/plugin marketplace add Freixanet/skills
+/plugin install <skill-name>@freixanet-skills
+```
+
+Run `/plugin marketplace update freixanet-skills` to get new versions.
+
+### Any agent (Codex, Cursor, Gemini CLI, OpenCode…)
+
+With the [`skills`](https://github.com/vercel-labs/skills) CLI (Node.js 22.20+):
+
+```bash
+npx skills add Freixanet/skills --list            # see what's available
+npx skills add Freixanet/skills --skill <name>    # install one
+```
+
+Add `-g` to install for every project instead of the current one.
+
+### Claude.ai and Claude Desktop
+
+Download `<skill-name>.zip` from the [latest release](https://github.com/Freixanet/skills/releases/latest) and upload it in Claude's Skills settings.
+
+### Manually
+
+Copy `skills/<skill-name>/` into your agent's skills folder, for example `~/.claude/skills/` for Claude Code.
+
+## How the skills are built
+
+- **One job per skill.** The `description` states what it does and the exact phrases that should trigger it, so the agent loads it only when it helps.
+- **Short instructions, details on demand.** `SKILL.md` holds the method; long references, templates and scripts sit beside it and are read only when needed.
+- **Versioned.** Every skill carries its own semantic version, and changes are recorded in the [changelog](CHANGELOG.md).
+- **Checked in CI.** Every push validates the frontmatter against the Agent Skills spec and verifies that the marketplace and this catalog match the skills on disk.
+
+## Repository layout
+
+```text
+skills/<name>/SKILL.md          the skill (plus optional references/, scripts/, assets/)
+.claude-plugin/marketplace.json Claude Code marketplace, generated
+scripts/skills.py               new · build · check · package
+templates/skill/                starting point for a new skill
+```
+
+`skills/<name>/SKILL.md` is the single source of truth. The marketplace file, the catalog above and the release zips are all generated from it:
+
+```bash
+python3 scripts/skills.py new my-skill   # scaffold
+python3 scripts/skills.py build          # regenerate marketplace + catalog
+python3 scripts/skills.py check          # what CI runs
+```
+
+## Feedback
+
+Found a skill that triggers when it shouldn't, or misses when it should? [Open an issue](https://github.com/Freixanet/skills/issues/new/choose) with the prompt you used and what happened.
+
+## License
+
+[MIT](LICENSE)

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "freixanet-skills",
+  "description": "AI agent skills by Marcos Freixanet. Install them one at a time.",
+  "owner": {
+    "name": "Marcos Freixanet"
+  },
+  "plugins": [
+    {
+      "name": "youtube-signal-filter",
+      "description": "Filtra vídeos y canales de YouTube por credibilidad, rigor y ejecutabilidad; separa señal real de clickbait y humo comercial.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Marcos Freixanet"
+      },
+      "license": "MIT",
+      "category": "learning",
+      "homepage": "https://github.com/Freixanet/skills/tree/main/skills/youtube-signal-filter",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/youtube-signal-filter"
+      ],
+      "keywords": [
+        "youtube",
+        "curation",
+        "filtering",
+        "learning",
+        "quality",
+        "research"
+      ]
+    }
+  ]
+}

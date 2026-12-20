@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""Single source of truth for this catalog: skills/<name>/SKILL.md.
+
+Commands
+  new <name>   Scaffold skills/<name>/SKILL.md from the template.
+  build        Regenerate .claude-plugin/marketplace.json and the README catalogs.
+  check        Validate every skill and fail if generated files are out of date (CI).
+  package      Write dist/<name>.zip for each skill (upload format for Claude.ai).
+
+Requires Python 3.9+ and PyYAML.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import zipfile
+from pathlib import Path
+
+try:
+    import yaml
+except ImportError:  # pragma: no cover
+    sys.exit("PyYAML is required: pip install pyyaml")
+
+ROOT = Path(__file__).resolve().parent.parent
+SKILLS_DIR = ROOT / "skills"
+TEMPLATE = ROOT / "templates" / "skill" / "SKILL.md.template"
+MARKETPLACE = ROOT / ".claude-plugin" / "marketplace.json"
+DIST = ROOT / "dist"
+
+REPO = "Freixanet/skills"
+MARKETPLACE_NAME = "freixanet-skills"
+OWNER = {"name": "Marcos Freixanet"}
+LICENSE = "MIT"
+
+NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
+MAX_NAME, MAX_DESCRIPTION, MAX_SUMMARY = 64, 1024, 160
+CATEGORIES = {"thinking", "writing", "productivity", "design", "development", "business", "learning"}
+
+READMES = {
+    ROOT / "README.md": {
+        "empty": "_No skills published yet. The first ones are on their way._",
+        "header": "| Skill | What it does | Category | Version | Claude Code |",
+    },
+    ROOT / "README.es.md": {
+        "empty": "_Todavía no hay skills publicadas. Las primeras están en camino._",
+        "header": "| Skill | Qué hace | Categoría | Versión | Claude Code |",
+    },
+}
+START, END = "<!-- catalog:start -->", "<!-- catalog:end -->"
+
+
+# --------------------------------------------------------------------------- #
+# Loading and validation
+# --------------------------------------------------------------------------- #
+def read_frontmatter(path: Path) -> dict:
+    text = path.read_text(encoding="utf-8")
+    match = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+    if not match:
+        raise ValueError("missing YAML frontmatter delimited by '---' lines")
+    data = yaml.safe_load(match.group(1)) or {}
+    if not isinstance(data, dict):
+        raise ValueError("frontmatter must be a YAML mapping")
+    return data
+
+
+def load_skills() -> tuple[list[dict], list[str]]:
+    skills, errors = [], []
+    if not SKILLS_DIR.is_dir():
+        return skills, errors
+    for folder in sorted(p for p in SKILLS_DIR.iterdir() if p.is_dir()):
+        where = f"skills/{folder.name}"
+        skill_md = folder / "SKILL.md"
+        if not skill_md.is_file():
+            errors.append(f"{where}: missing SKILL.md")
+            continue
+        try:
+            fm = read_frontmatter(skill_md)
+        except (ValueError, yaml.YAMLError) as exc:
+            errors.append(f"{where}/SKILL.md: {exc}")
+            continue
+        errors.extend(f"{where}/SKILL.md: {e}" for e in validate(folder.name, fm))
+        skills.append({"dir": folder.name, "fm": fm})
+    return skills, errors
+
+
+def validate(dirname: str, fm: dict) -> list[str]:
+    errs = []
+    name = fm.get("name")
+    desc = fm.get("description")
+    meta = fm.get("metadata") or {}
+
+    if not isinstance(name, str) or not name:
+        errs.append("'name' is required")
+    else:
+        if name != dirname:
+            errs.append(f"'name' ({name}) must match its folder ({dirname})")
+        if len(name) > MAX_NAME or not NAME_RE.match(name):
+            errs.append("'name' must be lowercase letters, digits and single hyphens, max 64 chars")
+        if "claude" in name or "anthropic" in name:
+            errs.append("'name' cannot contain the reserved words 'claude' or 'anthropic'")
+
+    if not isinstance(desc, str) or not desc.strip():
+        errs.append("'description' is required")
+    else:
+        if len(desc) > MAX_DESCRIPTION:
+            errs.append(f"'description' is {len(desc)} chars, max {MAX_DESCRIPTION}")
+        if re.search(r"<[^>]+>", desc):
+            errs.append("'description' cannot contain XML/HTML tags")
+
+    if not isinstance(meta, dict):
+        errs.append("'metadata' must be a mapping")
+        return errs
+    summary = meta.get("summary")
+    if not isinstance(summary, str) or not summary.strip():
+        errs.append("'metadata.summary' is required (one line for the catalog)")
+    elif len(summary) > MAX_SUMMARY:
+        errs.append(f"'metadata.summary' is {len(summary)} chars, max {MAX_SUMMARY}")
+    if not SEMVER_RE.match(str(meta.get("version", ""))):
+        errs.append("'metadata.version' must be semver, e.g. \"1.0.0\" (quoted)")
+    if meta.get("category") not in CATEGORIES:
+        errs.append(f"'metadata.category' must be one of: {', '.join(sorted(CATEGORIES))}")
+    if fm.get("license") != LICENSE:
+        errs.append(f"'license' must be {LICENSE}")
+    return errs
+
+
+# --------------------------------------------------------------------------- #
+# Generated files
+# --------------------------------------------------------------------------- #
+def marketplace(skills: list[dict]) -> str:
+    plugins = []
+    for s in skills:
+        fm, meta = s["fm"], s["fm"]["metadata"]
+        entry = {
+            "name": fm["name"],
+            "description": meta["summary"],
+            "version": str(meta["version"]),
+            "author": OWNER,
+            "license": LICENSE,
+            "category": meta["category"],
+            "homepage": f"https://github.com/{REPO}/tree/main/skills/{fm['name']}",
+            "source": "./",
+            "strict": False,
+            "skills": [f"./skills/{fm['name']}"],
+        }
+        keywords = [k.strip() for k in str(meta.get("keywords", "")).split(",") if k.strip()]
+        if keywords:
+            entry["keywords"] = keywords
+        plugins.append(entry)
+    doc = {
+        "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+        "name": MARKETPLACE_NAME,
+        "description": "AI agent skills by Marcos Freixanet. Install them one at a time.",
+        "owner": OWNER,
+        "plugins": plugins,
+    }
+    return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
+
+
+def catalog_block(skills: list[dict], header: str, empty: str) -> str:
+    if not skills:
+        body = empty
+    else:
+        rows = [header, "| --- | --- | --- | --- | --- |"]
+        for s in skills:
+            fm, meta = s["fm"], s["fm"]["metadata"]
+            n = fm["name"]
+            summary = meta["summary"].replace("|", "\\|")
+            rows.append(f"| [`{n}`](skills/{n}) | {summary} | {meta['category']} | {meta['version']} | `/plugin install {n} --marketplace {REPO}` |")
+        body = "\n".join(rows)
+    return f"{START}\n{body}\n{END}"
+
+
+def render_readme(path: Path, skills: list[dict]) -> str:
+    text = path.read_text(encoding="utf-8")
+    cfg = READMES[path]
+    pattern = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
+    if not pattern.search(text):
+        raise SystemExit(f"{path.name}: catalog markers not found")
+    block = catalog_block(skills, cfg["header"], cfg["empty"])
+    return pattern.sub(lambda _: block, text)
+
+
+def expected_outputs(skills: list[dict]) -> dict[Path, str]:
+    out = {MARKETPLACE: marketplace(skills)}
+    for path in READMES:
+        out[path] = render_readme(path, skills)
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# Commands
+# --------------------------------------------------------------------------- #
+def require_valid() -> list[dict]:
+    skills, errors = load_skills()
+    if errors:
+        print("Validation failed:", *[f"  - {e}" for e in errors], sep="\n", file=sys.stderr)
+        sys.exit(1)
+    return skills
+
+
+def cmd_build() -> None:
+    skills = require_valid()
+    for path, content in expected_outputs(skills).items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+    print(f"Built catalog with {len(skills)} skill(s).")
+
+
+def cmd_check() -> None:
+    skills = require_valid()
+    stale = [
+        str(p.relative_to(ROOT))
+        for p, content in expected_outputs(skills).items()
+        if not p.is_file() or p.read_text(encoding="utf-8") != content
+    ]
+    if stale:
+        print("Out of date (run: python3 scripts/skills.py build):", *stale, sep="\n  ", file=sys.stderr)
+        sys.exit(1)
+    print(f"OK: {len(skills)} skill(s) valid, generated files up to date.")
+
+
+def cmd_package() -> None:
+    skills = require_valid()
+    DIST.mkdir(exist_ok=True)
+    for old in DIST.glob("*.zip"):
+        old.unlink()
+    for s in skills:
+        folder = SKILLS_DIR / s["dir"]
+        target = DIST / f"{s['dir']}.zip"
+        with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as zf:
+            for f in sorted(folder.rglob("*")):
+                if f.is_file() and f.name != ".DS_Store":
+                    zf.write(f, f.relative_to(SKILLS_DIR))
+        print(f"dist/{target.name}")
+    print(f"Packaged {len(skills)} skill(s).")
+
+
+def cmd_new(name: str) -> None:
+    if not NAME_RE.match(name) or len(name) > MAX_NAME:
+        sys.exit("Name must be lowercase letters, digits and single hyphens, max 64 chars.")
+    folder = SKILLS_DIR / name
+    if folder.exists():
+        sys.exit(f"skills/{name} already exists.")
+    folder.mkdir(parents=True)
+    (folder / "SKILL.md").write_text(
+        TEMPLATE.read_text(encoding="utf-8").replace("{{name}}", name), encoding="utf-8"
+    )
+    print(f"Created skills/{name}/SKILL.md. Fill it in, then run: python3 scripts/skills.py build")
+
+
+def main(argv: list[str]) -> None:
+    commands = {"build": cmd_build, "check": cmd_check, "package": cmd_package}
+    if len(argv) == 2 and argv[0] == "new":
+        cmd_new(argv[1])
+    elif len(argv) == 1 and argv[0] in commands:
+        commands[argv[0]]()
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
