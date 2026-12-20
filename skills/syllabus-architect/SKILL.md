@@ -4,7 +4,7 @@ description: Designs the most effective, reliable and useful study syllabus, cur
 license: MIT
 metadata:
   summary: Designs evidence-based study syllabi and roadmaps from zero to expert, with strict dependency graphs, verified resources and actionable exit tests.
-  version: "1.0.0"
+  version: "1.1.0"
   category: learning
   keywords: "syllabus, curriculum, roadmap, study plan, learning path, self-study, education"
 ---
@@ -49,7 +49,29 @@ Classify the goal along two axes before researching, because they determine the 
 
 Do not design the outline from memory. Use web search to check the curriculum against real, current references:
 
-1.  **Academic disciplines**: consult study plans from leading universities (for example, MIT OpenCourseWare, Stanford, ETH Zurich or accredited degrees) and accreditation criteria. For engineering, use ABET accreditation criteria; for computing, use the ACM/IEEE curriculum guidelines (these are curriculum recommendations, not accreditation). Use them to identify all compulsory core subjects and their real prerequisites.
+1.  **Academic disciplines**: consult study plans from leading universities (for example, MIT OpenCourseWare, Stanford, ETH Zurich or accredited degrees) and the accreditation or curriculum body that governs the field. Use them to identify all compulsory core subjects and their real prerequisites. Verify each body and its current criteria before citing it. Orientative reference table:
+
+    | Field | Accreditation or curriculum reference |
+    | --- | --- |
+    | Engineering | ABET (USA); EUR-ACE label, awarded through ENAEE (Europe) |
+    | Computing | ACM/IEEE-CS curriculum guidelines (recommendations, not accreditation); ABET for computing programmes |
+    | Mathematics | MAA CUPM Curriculum Guide |
+    | Statistics | ASA GAISE guidelines for undergraduate statistics |
+    | Physics | APS guidelines for undergraduate physics programmes |
+    | Chemistry | ACS accreditation of undergraduate chemistry programmes |
+    | Economics | CORE (Curriculum Open-access Resources in Economics) |
+    | Business and management | AACSB; EQUIS |
+    | Law | ABA Section of Legal Education (JD programmes, USA) |
+    | Medicine | WFME global standards for medical education; LCME (MD programmes, USA) |
+    | Nursing | ACEN or CCNE (USA) |
+    | Psychology | APA guidelines for the undergraduate psychology major; APA accreditation of doctoral clinical programmes |
+    | Architecture | NAAB (USA) |
+    | Music | NASM |
+    | Teacher education | CAEP (USA) |
+    | Veterinary medicine | AVMA Council on Education |
+    | Languages | Council of Europe CEFR levels, with official exams (DELE, Goethe, DELF/DALF, TOEFL, IELTS) as exit tests |
+
+    If the field is not listed, use the national university plans and the professional body of that field, and state which ones you used.
 2.  **Technical skills and products**: verify current official documentation, current ecosystem versions, recommended frameworks today, and the real requirements of professional or senior-level work, so that outdated material is discarded.
 3.  **Triangulation and exclusion audit**: cross at least 2 or 3 reference sources to separate the indisputable core from passing trends or the bias of a single course. Explicitly confirm that you have not omitted any compulsory core block from the standards you cite. If you decide to leave out or move to electives any part of the standard, declare it transparently in the header.
 4.  **Resource hygiene and anti-overlap rule**: recommend only books, open courses, official documentation or repositories whose existence, authorship and currency you have verified. Never invent links, editions or chapter numbers you have not confirmed. Limit each block to **1 main primary resource and 1 secondary resource for cross-checking or practice** (avoid long lists that paralyse). Choose the best resources by technical quality, in English or Spanish depending on where the higher standard is, and always state the language. **Anti-overlap rule**: never chain two introductory or equivalent courses from start to finish (for example, two introductory subjects on the same language, back to back). If the second reference resource contributes key blocks after a base is already covered, specify exactly which weeks, topics or opening chapters the student should skip.
