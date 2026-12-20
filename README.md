@@ -37,16 +37,19 @@ On older versions, add the marketplace first:
 
 Run `/plugin marketplace update freixanet-skills` to get new versions.
 
-### Any agent (Codex, Cursor, Gemini CLI, OpenCode…)
+### Codex, Antigravity and other agents
 
-With the [`skills`](https://github.com/vercel-labs/skills) CLI (Node.js 22.20+):
+The whole pack installs with the [`skills`](https://github.com/vercel-labs/skills) CLI (Node.js 22.20+), which writes each skill where the agent reads it:
 
 ```bash
-npx skills add Freixanet/skills --list            # see what's available
-npx skills add Freixanet/skills --skill <name>    # install one
+npx skills add Freixanet/skills --list                                              # see every skill
+npx skills add Freixanet/skills --skill '*' -a claude-code -a codex -a antigravity  # everything, three harnesses
+npx skills add Freixanet/skills --skill <name> -a codex                             # one skill, one harness
 ```
 
-Add `-g` to install for every project instead of the current one.
+Add `-g` to install for every project instead of only the current one. Antigravity global installs go to `~/.gemini/config/skills`, which the CLI handles for you.
+
+It also works with any other agent the CLI supports, including Cursor, Gemini CLI and OpenCode: run `npx skills add Freixanet/skills` and pick from the list.
 
 ### Claude.ai and Claude Desktop
 
