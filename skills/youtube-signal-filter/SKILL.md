@@ -3,7 +3,7 @@ name: youtube-signal-filter
 description: Filters YouTube videos and channels on any topic for credible, reliable and actionable knowledge, separating real signal from clickbait, sales hype and filler. Requires an AI model with live YouTube access (for example Gemini or any model with YouTube tools). Use when the user asks for the best YouTube videos or channels on a topic, wants high-quality learning resources, asks whether one or several YouTube links or channels are worth watching, wants to compare videos before watching, or needs low-quality YouTube content filtered out. Do not use to summarise or extract block by block the full content of a video already chosen.
 license: MIT
 metadata:
-  summary: Filtra vídeos y canales de YouTube por credibilidad, rigor y ejecutabilidad; separa señal real de clickbait y humo comercial.
+  summary: Filters YouTube videos and channels by credibility, rigour and actionability; separates real signal from clickbait and sales hype.
   version: "1.0.0"
   category: learning
   keywords: "youtube, curation, filtering, learning, quality, research"

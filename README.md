@@ -15,7 +15,7 @@ Skills follow the open [Agent Skills](https://agentskills.io) format, so they wo
 <!-- catalog:start -->
 | Skill | What it does | Category | Version | Claude Code |
 | --- | --- | --- | --- | --- |
-| [`youtube-signal-filter`](skills/youtube-signal-filter) | Filtra vídeos y canales de YouTube por credibilidad, rigor y ejecutabilidad; separa señal real de clickbait y humo comercial. | learning | 1.0.0 | `/plugin install youtube-signal-filter --marketplace Freixanet/skills` |
+| [`youtube-signal-filter`](skills/youtube-signal-filter) | Filters YouTube videos and channels by credibility, rigour and actionability; separates real signal from clickbait and sales hype. | learning | 1.0.0 | `/plugin install youtube-signal-filter --marketplace Freixanet/skills` |
 <!-- catalog:end -->
 
 ## Install

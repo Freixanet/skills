@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "youtube-signal-filter",
-      "description": "Filtra vídeos y canales de YouTube por credibilidad, rigor y ejecutabilidad; separa señal real de clickbait y humo comercial.",
+      "description": "Filters YouTube videos and channels by credibility, rigour and actionability; separates real signal from clickbait and sales hype.",
       "version": "1.0.0",
       "author": {
         "name": "Marcos Freixanet"
