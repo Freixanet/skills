@@ -7,6 +7,31 @@
   },
   "plugins": [
     {
+      "name": "syllabus-architect",
+      "description": "Designs evidence-based study syllabi and roadmaps from zero to expert, with strict dependency graphs, verified resources and actionable exit tests.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Marcos Freixanet"
+      },
+      "license": "MIT",
+      "category": "learning",
+      "homepage": "https://github.com/Freixanet/skills/tree/main/skills/syllabus-architect",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/syllabus-architect"
+      ],
+      "keywords": [
+        "syllabus",
+        "curriculum",
+        "roadmap",
+        "study plan",
+        "learning path",
+        "self-study",
+        "education"
+      ]
+    },
+    {
       "name": "youtube-signal-filter",
       "description": "Filters YouTube videos and channels by credibility, rigour and actionability; separates real signal from clickbait and sales hype.",
       "version": "1.0.0",
