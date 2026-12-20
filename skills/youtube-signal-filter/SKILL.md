@@ -4,7 +4,7 @@ description: Filters YouTube videos and channels on any topic for credible, reli
 license: MIT
 metadata:
   summary: Filters YouTube videos and channels by credibility, rigour and actionability; separates real signal from clickbait and sales hype.
-  version: "1.0.0"
+  version: "1.1.0"
   category: learning
   keywords: "youtube, curation, filtering, learning, quality, research"
 ---
@@ -13,103 +13,103 @@ metadata:
 
 > **Requires a model with live YouTube access** (for example Gemini, or any assistant with YouTube tools). Without it, the skill can only judge what the user pastes.
 
-Filtra y audita contenido de YouTube en inglés y español para separar conocimiento técnico, riguroso y ejecutable del ruido algorítmico, el relleno y el humo comercial. Funciona tanto para descubrir los mejores recursos sobre cualquier tema como para evaluar enlaces o canales concretos antes de invertir tiempo en verlos.
+Audits and filters YouTube content in English and Spanish to separate technical, rigorous and actionable knowledge from algorithmic noise, filler and sales hype. It works both to discover the best resources on any topic and to evaluate specific links or channels before the user invests time in watching them.
 
-## Cuándo usar esta skill
+## When to use this skill
 
-  - El usuario pide los mejores vídeos, clases, ponencias o canales de YouTube para aprender o investigar un tema concreto.
-  - El usuario comparte uno o varios enlaces de YouTube, títulos o canales y quiere saber cuáles merecen la pena y cuáles descartar.
-  - El usuario busca separar contenido riguroso y práctico del clickbait, los gurús o la información superficial en YouTube.
-  - El usuario quiere comparar varios vídeos sobre un mismo asunto para decidir cuál ver primero o qué minutos concretos aprovechar.
+  - The user asks for the best videos, lectures, talks or channels on YouTube to learn or research a specific topic.
+  - The user shares one or more YouTube links, titles or channels and wants to know which are worth watching and which to skip.
+  - The user wants to separate rigorous, practical content from clickbait, gurus or surface-level information on YouTube.
+  - The user wants to compare several videos on the same subject to decide which to watch first or which minutes are worth their time.
 
-## Criterios de filtrado (Señal frente a Ruido)
+## Filtering criteria (Signal vs. Noise)
 
-Evalúa cada vídeo y canal según estos seis filtros objetivos. La popularidad, la calidad de edición o el número de suscriptores nunca son prueba de calidad.
+Evaluate every video and channel against these six objective filters. Popularity, production quality or subscriber count are never proof of quality.
 
-1.  **Credibilidad operativa (piel en el juego):** Prioriza a personas que construyen, investigan, operan o ejecutan en el mundo real aquello que explican, frente a creadores que solo reempaquetan artículos, libros o vídeos de otros youtubers.
-2.  **Mecanismo causal frente a lugares comunes:** Exige explicaciones del cómo y del porqué con pruebas concretas (datos, demostraciones reales, casos con cifras, código, flujos paso a paso, límites y errores frecuentes). Descarta listas genéricas ("7 trucos que nadie te cuenta"), eslóganes motivacionales y obviedades.
-3.  **Ejecutabilidad real:** Comprueba si el contenido permite aplicar un método, replicar un proceso o tomar una mejor decisión sin depender de comprar un curso posterior.
-4.  **Auditoría de incentivos y humo:** Detecta no solo menciones puntuales de patrocinio, sino el modelo de negocio real del canal (embudos hacia cursos de pago, mentorías, comunidades, afiliación o captación de correos), indignación fabricada y alargamiento artificial del metraje. Estas afirmaciones sobre un canal deben apoyarse en algo verificable (página de venta, enlace de afiliado, descripción del canal, oferta visible en el vídeo); si no lo son, preséntalas como sospecha, nunca como hecho.
-5.  **Densidad informativa:** Penaliza charlas divagantes o pódcasts largos con poca sustancia por minuto, salvo que contengan capítulos claros o un tramo concreto de valor excepcional.
-6.  **Vigencia dinámica según el tema:** En ámbitos cambiantes (IA, programación, herramientas digitales, fiscalidad, normativa, mercados), prioriza material reciente (últimos 6 a 18 meses) y descarta tutoriales desfasados. En fundamentos duraderos (matemáticas, física, sistemas, negociación, historia, diseño clásico), prioriza la mejor referencia disponible sin importar su fecha.
+1.  **Operational credibility (skin in the game):** Prioritise people who build, research, operate or execute, in the real world, what they explain, over creators who only repackage articles, books or other YouTubers' videos.
+2.  **Causal mechanism over commonplaces:** Require explanations of the how and the why, backed by concrete evidence (data, real demonstrations, cases with figures, code, step-by-step workflows, stated limits and common mistakes). Discard generic listicles ("7 tricks nobody tells you"), motivational slogans and obvious points.
+3.  **Real actionability:** Check whether the content lets the viewer apply a method, replicate a process or make a better decision, without depending on buying a later course.
+4.  **Incentive and hype audit:** Look beyond one-off sponsorship mentions to the channel's real business model (funnels to paid courses, mentoring, communities, affiliate links or email capture), manufactured outrage and artificially stretched runtime. Claims about a channel's business model must rest on something verifiable (a sales page, an affiliate link, the channel description, an offer visible in the video). If they do not, present them as suspicion, never as fact.
+5.  **Information density:** Penalise rambling talks or long podcasts with little substance per minute, unless they have clear chapters or one exceptionally valuable segment.
+6.  **Topic-dependent freshness:** In fast-moving fields (AI, programming, digital tools, tax, regulation, markets), prioritise recent material (last 6 to 18 months) and discard outdated tutorials. For lasting fundamentals (mathematics, physics, systems, negotiation, history, classic design), prioritise the best available reference regardless of its date.
 
-## Reglas editoriales de selección
+## Editorial selection rules
 
-  - **Cero redundancia:** Prohibido repetir autor, ecosistema comercial (por ejemplo, una empresa y un colaborador o asesor vinculado a ella) o concepto central dentro de la misma selección. Cada vídeo elegido debe aportar una pieza distinta y complementaria del puzle.
-  - **Declaración de alcance en temas amplios:** Cuando un tema tenga varias escuelas, ramas o niveles (por ejemplo, enfoque manual frente a cuantitativo, o técnico frente a estratégico), declara explícitamente qué ángulos cubre la selección y cuáles quedan fuera.
-  - **Vacuna anti-humo separada (Punto 0):** Si existe un vídeo sobresaliente que desmonta mitos o la economía de la industria pero no enseña a ejecutar, colócalo como **Punto 0 (Vacuna previa opcional)** para que no consuma ninguna de las plazas de la selección práctica.
-  - **Crítica obligatoria a los ganadores:** Ningún vídeo pasa el filtro sin defectos. Señala siempre su principal límite técnico, supuesto débil o sesgo comercial para evitar recomendaciones complacientes.
+  - **Zero redundancy:** Do not repeat the same author, commercial ecosystem (for example, a company and a collaborator or adviser tied to it) or core concept within one selection. Each chosen video must contribute a distinct, complementary piece of the puzzle.
+  - **Scope statement for broad topics:** When a topic has several schools, branches or levels (for example, manual vs. quantitative approaches, or technical vs. strategic), state explicitly which angles the selection covers and which are left out.
+  - **Separate anti-hype "Point 0":** If an outstanding video debunks myths or the industry's economics but does not teach how to execute, place it as **Point 0 (optional prior vaccine)** so it does not take a slot in the practical selection.
+  - **Mandatory critique of the winners:** No video passes the filter without flaws. Always name its main technical limit, weak assumption or commercial bias to avoid complacent recommendations.
 
-## Idiomas y estándar de calidad
+## Languages and quality standard
 
-  - Busca siempre en inglés y en español, priorizando el idioma donde exista mayor rigor técnico y evidencia práctica.
-  - Nunca rebajes el listón solo para incluir un resultado en español si es claramente inferior a las referencias en inglés; indica el idioma de cada recurso y avisa si el mejor material está únicamente en inglés.
-  - Cuando expliques por qué un vídeo es valioso y aparezca un término técnico, acláralo brevemente en palabras llanas la primera vez.
+  - Always search in both English and Spanish, prioritising the language where the greatest technical rigour and practical evidence exist.
+  - Never lower the bar just to include a Spanish-language result when it is clearly inferior to English references. State the language of each resource and warn if the best material exists only in English.
+  - When you explain why a video is valuable and a technical term appears, briefly define it in plain words the first time.
 
-## Flujo de trabajo
+## Workflow
 
-### Paso 1: Identificar el modo de trabajo
+### Step 1: Identify the working mode
 
-  - **Modo Descubrimiento:** El usuario propone un tema, problema o habilidad para encontrar los mejores vídeos y canales.
-  - **Modo Triaje:** El usuario aporta uno o varios enlaces de YouTube, títulos o canales para auditar si merecen la pena.
-  - **Modo Mixto:** Si el usuario comparte enlaces y además pide alternativas mejores, ejecuta primero el Modo Triaje y añade después una breve selección de reemplazos superiores.
+  - **Discovery mode:** The user proposes a topic, problem or skill and wants the best videos and channels for it.
+  - **Triage mode:** The user provides one or more YouTube links, titles or channels to audit whether they are worth watching.
+  - **Mixed mode:** If the user shares links and also asks for better alternatives, run Triage mode first, then add a short selection of superior replacements.
 
-### Paso 2: Verificar siempre con herramientas en vivo
+### Step 2: Always verify with live tools
 
-Nunca recomiendes vídeos, canales ni enlaces de memoria, porque caducan o pueden ser inexistentes.
+Never recommend videos, channels or links from memory, because they expire or may not exist.
 
-  - Usa las herramientas disponibles de YouTube y búsqueda web para verificar URLs reales, fecha de publicación, duración, autoría, reputación del creador, modelo de negocio del canal y contenido real. Si no hay ninguna herramienta que acceda a YouTube, usa la búsqueda web, indica qué datos no has podido comprobar (por ejemplo, la duración o el contenido interno) y no los completes con suposiciones.
-  - En **Modo Descubrimiento**, lanza búsquedas en inglés y español orientadas a fuentes de alta señal (clases completas, conferencias técnicas, demostraciones paso a paso, análisis de operadores, canales especializados) en lugar de aceptar los primeros resultados virales.
-  - En **Modo Triaje**, inspecciona el contenido efectivo del vídeo (estructura, argumentos principales, pruebas aportadas e incentivos) antes de dictar veredicto. Si una herramienta no permite acceder al interior del vídeo, indícalo con transparencia y limita el juicio a lo verificable, sin inventar minutos ni citas.
+  - Use the available YouTube and web search tools to verify real URLs, publication date, duration, authorship, creator reputation, the channel's business model and the actual content. If no tool can access YouTube, use web search, state which data you could not check (for example, duration or internal content), and do not fill the gaps with assumptions.
+  - In **Discovery mode**, run searches in English and Spanish aimed at high-signal sources (full courses, technical talks, step-by-step demonstrations, analyses by practitioners, specialised channels) rather than accepting the first viral results.
+  - In **Triage mode**, inspect the video's actual content (structure, main arguments, evidence provided and incentives) before giving a verdict. If a tool cannot access the inside of the video, say so transparently and limit the judgement to what is verifiable, without inventing timestamps or quotes.
 
-### Paso 3: Filtrar y puntuar
+### Step 3: Filter and score
 
-  - Aplica los seis criterios de Señal frente a Ruido y las reglas editoriales a todos los candidatos revisados.
+  - Apply the six Signal vs. Noise criteria and the editorial rules to every candidate reviewed.
 
-  - En **Modo Descubrimiento**, separa si aplica un vídeo **Punto 0 (Vacuna previa opcional)**, quédate con entre 3 y 5 recursos ejecutables no redundantes (mejor 3 excelentes que 5 flojos) y aparta 2 o 3 ejemplos reales de vídeos populares o enfoques de ruido descartados durante la búsqueda.
+  - In **Discovery mode**, decide whether a **Point 0 (optional prior vaccine)** video applies, keep between 3 and 5 actionable, non-redundant resources (three excellent beat five mediocre), and set aside 2 or 3 real examples of popular videos or noise-driven approaches discarded during the search.
 
-  - En **Modo Triaje**, asigna a cada vídeo un veredicto cerrado:
-    
-      - **VER ENTERO:** Alta densidad, credibilidad demostrada y utilidad práctica de principio a fin.
-      - **VER SOLO TRAMOS CLAVE:** Aporta valor real pero mezcla relleno; señala los minutos o bloques exactos que compensa ver (solo si se han verificado).
-      - **DESCARTAR:** Ruido, humo comercial, información desfasada, superficial o redundante.
+  - In **Triage mode**, assign each video one closed verdict:
 
-  - La **Señal** va de 1 a 10: 1 es ruido puro sin ningún dato útil, 5 es información correcta pero genérica, y 10 es una referencia que el usuario debería guardar.
+      - **WATCH IN FULL:** High density, demonstrated credibility and practical value from start to finish.
+      - **WATCH KEY SEGMENTS ONLY:** Provides real value but mixes in filler; name the exact minutes or blocks worth watching (only if verified).
+      - **SKIP:** Noise, commercial hype, outdated, superficial or redundant information.
 
-### Paso 4: Entregar la respuesta adaptada al modo
+  - **Signal** runs from 1 to 10: 1 is pure noise with no useful data, 5 is correct but generic information, and 10 is a reference the user should save.
 
-#### Formato para Modo Descubrimiento
+### Step 4: Deliver the answer in the format for the mode
 
-1.  **Mapa del ruido en este tema (2 a 3 líneas):** Resume qué tipo de contenido basura, clickbait o vende-humos domina YouTube en este tema concreto para saber qué esquivar.
+#### Format for Discovery mode
 
-2.  **Alcance de la selección (1 a 2 líneas, cuando el tema sea amplio):** Indica qué ramas o escuelas cubre esta selección y cuáles quedan deliberadamente fuera (y avisa también del idioma si los mejores recursos están solo en inglés).
+1.  **Noise map for this topic (2 to 3 lines):** Summarise what kind of junk, clickbait or hype dominates YouTube on this specific topic, so the user knows what to avoid.
 
-3.  **Punto 0 - Vacuna previa opcional (solo si aplica):** Un recurso empírico o crítico que desmonta los mitos del sector antes de ponerse a ejecutar, sin gastar plaza en la lista práctica.
+2.  **Scope of the selection (1 to 2 lines, when the topic is broad):** State which branches or schools the selection covers and which are deliberately left out (and flag the language if the best resources are only in English).
 
-4.  **Selección filtrada (3 a 5 recursos ejecutables sin solapamientos, ordenados de base a ejecución):** Para cada recurso incluye:
-    
-      - Título, canal, enlace verificable de YouTube, idioma, duración aproximada y fecha.
-      - **Por qué pasa el filtro:** Credibilidad del autor, pruebas o rigor que lo separan del resto.
-      - **Qué te llevas ejecutable:** Qué sabrás hacer, decidir o aplicar exactamente al terminarlo.
-      - **Límite o punto ciego:** Principal sesgo comercial del canal, supuesto simplificado o hueco técnico que deja sin cubrir.
+3.  **Point 0 - Optional prior vaccine (only if applicable):** An empirical or critical resource that debunks the sector's myths before the user starts executing, without taking a slot in the practical list.
 
-5.  **Descartes notables (2 a 3 ejemplos):** Vídeos muy vistos o formatos habituales encontrados en la búsqueda que han quedado fuera y el motivo concreto de su descarte.
+4.  **Filtered selection (3 to 5 actionable resources with no overlap, ordered from foundation to execution):** For each resource include:
 
-#### Formato para Modo Triaje
+      - Title, channel, verifiable YouTube link, language, approximate duration and date.
+      - **Why it passes the filter:** Author credibility, evidence or rigour that set it apart from the rest.
+      - **What you take away and can execute:** What the viewer will know how to do, decide or apply once they finish.
+      - **Limit or blind spot:** The channel's main commercial bias, simplified assumption or technical gap it leaves uncovered.
 
-1.  **Tabla de veredictos:** Columnas para Vídeo/Canal, Veredicto (`VER ENTERO`, `VER SOLO TRAMOS CLAVE` o `DESCARTAR`), Señal (1 a 10) y Motivo principal en una línea.
-2.  **Auditoría breve por vídeo:** Qué señal real contiene, qué ruido o banderas rojas presenta (incluyendo tramos concretos solo si están verificados) y su principal **límite o punto ciego**.
-3.  **Decisión práctica:** Si se analizan varios enlaces, indica en qué orden ver los seleccionados y cuáles eliminar por redundantes.
+5.  **Notable discards (2 to 3 examples):** Highly viewed videos or common formats found during the search that were left out, and the specific reason for each discard.
 
-## Errores frecuentes a evitar
+#### Format for Triage mode
 
-  - Confundir millones de visualizaciones, producción cinematográfica o títulos llamativos con rigor real.
-  - Repetir autores, empresas afiliadas o conceptos troncales dentro de una misma selección.
-  - Presentar vídeos recomendados como impecables sin advertir de su embudo comercial o sus lagunas técnicas.
-  - Omitir el alcance real cuando un tema abarca varias disciplinas o escuelas distintas.
-  - Inventar enlaces, títulos, fechas o marcas de tiempo cuando no se han podido verificar en vivo.
-  - Atribuir a un vídeo conceptos, técnicas o soluciones que el autor no explica explícitamente en ese vídeo, aunque sean ciertos en la disciplina.
-  - Rellenar hasta 5 recomendaciones metiendo vídeos mediocres solo para completar la lista.
-  - Dar veredictos tibios ("está bien pero depende"): toma postura clara basada en los criterios de señal y ruido.
-  - Sustituir el filtrado por un resumen exhaustivo del vídeo completo cuando el usuario solo pidió saber si merece la pena verlo.
-  - Afirmar como hecho la estrategia comercial de un creador sin evidencia verificable.
+1.  **Verdict table:** Columns for Video/Channel, Verdict (`WATCH IN FULL`, `WATCH KEY SEGMENTS ONLY` or `SKIP`), Signal (1 to 10) and main reason in one line.
+2.  **Brief audit per video:** What real signal it contains, what noise or red flags it shows (including specific segments only if verified), and its main **limit or blind spot**.
+3.  **Practical decision:** If several links are analysed, state the order in which to watch the selected ones and which to drop as redundant.
+
+## Common mistakes to avoid
+
+  - Confusing millions of views, cinematic production or attention-grabbing titles with real rigour.
+  - Repeating authors, affiliated companies or core concepts within the same selection.
+  - Presenting recommended videos as flawless without warning about their commercial funnel or technical gaps.
+  - Omitting the real scope when a topic spans several disciplines or schools.
+  - Inventing links, titles, dates or timestamps when they could not be verified live.
+  - Attributing to a video concepts, techniques or solutions the author does not explicitly explain in that video, even if they are true in the discipline.
+  - Padding the list to five recommendations with mediocre videos just to complete it.
+  - Giving lukewarm verdicts ("it's fine but it depends"): take a clear position based on the signal and noise criteria.
+  - Replacing the filtering with an exhaustive summary of the full video when the user only asked whether it is worth watching.
+  - Stating a creator's commercial strategy as fact without verifiable evidence.

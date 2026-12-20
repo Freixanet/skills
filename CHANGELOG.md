@@ -5,5 +5,6 @@ All notable changes to the skills in this repository. Each skill is versioned on
 ## [Unreleased]
 
 ### Added
+- `youtube-signal-filter` 1.1.0: skill body translated to English.
 - `syllabus-architect` 1.1.0: accreditation and curriculum references for academic fields.
 - Catalog structure: Claude Code marketplace, `skills` CLI support, release zips for Claude.ai, CI validation.
