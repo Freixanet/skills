@@ -34,7 +34,7 @@
     {
       "name": "youtube-signal-filter",
       "description": "Filters YouTube videos and channels by credibility, rigour and actionability; separates real signal from clickbait and sales hype.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": {
         "name": "Marcos Freixanet"
       },

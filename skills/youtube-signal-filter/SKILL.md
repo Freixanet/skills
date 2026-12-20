@@ -4,7 +4,7 @@ description: Filters YouTube videos and channels on any topic for credible, reli
 license: MIT
 metadata:
   summary: Filters YouTube videos and channels by credibility, rigour and actionability; separates real signal from clickbait and sales hype.
-  version: "1.1.0"
+  version: "1.2.0"
   category: learning
   keywords: "youtube, curation, filtering, learning, quality, research"
 ---
@@ -13,7 +13,7 @@ metadata:
 
 > **Requires a model with live YouTube access** (for example Gemini, or any assistant with YouTube tools). Without it, the skill can only judge what the user pastes.
 
-Audits and filters YouTube content in English and Spanish to separate technical, rigorous and actionable knowledge from algorithmic noise, filler and sales hype. It works both to discover the best resources on any topic and to evaluate specific links or channels before the user invests time in watching them.
+Audits and filters YouTube content in the user's preferred languages to separate technical, rigorous and actionable knowledge from algorithmic noise, filler and sales hype. It works both to discover the best resources on any topic and to evaluate specific links or channels before the user invests time in watching them.
 
 ## When to use this skill
 
@@ -40,10 +40,20 @@ Evaluate every video and channel against these six objective filters. Popularity
   - **Separate anti-hype "Point 0":** If an outstanding video debunks myths or the industry's economics but does not teach how to execute, place it as **Point 0 (optional prior vaccine)** so it does not take a slot in the practical selection.
   - **Mandatory critique of the winners:** No video passes the filter without flaws. Always name its main technical limit, weak assumption or commercial bias to avoid complacent recommendations.
 
-## Languages and quality standard
+## Language preferences (ask first)
 
-  - Always search in both English and Spanish, prioritising the language where the greatest technical rigour and practical evidence exist.
-  - Never lower the bar just to include a Spanish-language result when it is clearly inferior to English references. State the language of each resource and warn if the best material exists only in English.
+Before any search, check whether the user has stated which languages they want the resources in.
+
+  - **If they have not**, ask one short question before searching: which languages they prefer (for example English, Spanish, or both). Offer the default as the recommendation: **both, with English first for technical topics**.
+  - **If they do not answer, or ask you to decide**, use the default and state it in your first line.
+  - **Remember the answer** for the rest of the conversation and do not ask again.
+  - **Respect the choice strictly.** Do not include resources in a language the user did not choose. If the best material exists only in an excluded language, mention it in one note at the end and do not put it in the selection.
+
+## Quality standard across languages
+
+  - Search only in the languages the user chose.
+  - Within those languages, prioritise the one where the greatest technical rigour and practical evidence exist.
+  - Never lower the bar just to include a result in a chosen language when it is clearly inferior to the best references. State the language of each resource.
   - When you explain why a video is valuable and a technical term appears, briefly define it in plain words the first time.
 
 ## Workflow
@@ -59,7 +69,7 @@ Evaluate every video and channel against these six objective filters. Popularity
 Never recommend videos, channels or links from memory, because they expire or may not exist.
 
   - Use the available YouTube and web search tools to verify real URLs, publication date, duration, authorship, creator reputation, the channel's business model and the actual content. If no tool can access YouTube, use web search, state which data you could not check (for example, duration or internal content), and do not fill the gaps with assumptions.
-  - In **Discovery mode**, run searches in English and Spanish aimed at high-signal sources (full courses, technical talks, step-by-step demonstrations, analyses by practitioners, specialised channels) rather than accepting the first viral results.
+  - In **Discovery mode**, run searches in the chosen languages aimed at high-signal sources (full courses, technical talks, step-by-step demonstrations, analyses by practitioners, specialised channels) rather than accepting the first viral results.
   - In **Triage mode**, inspect the video's actual content (structure, main arguments, evidence provided and incentives) before giving a verdict. If a tool cannot access the inside of the video, say so transparently and limit the judgement to what is verifiable, without inventing timestamps or quotes.
 
 ### Step 3: Filter and score

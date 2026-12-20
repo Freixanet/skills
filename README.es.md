@@ -16,7 +16,7 @@ Siguen el formato abierto [Agent Skills](https://agentskills.io), así que funci
 | Skill | Qué hace | Categoría | Versión | Claude Code |
 | --- | --- | --- | --- | --- |
 | [`syllabus-architect`](skills/syllabus-architect) | Designs evidence-based study syllabi and roadmaps from zero to expert, with strict dependency graphs, verified resources and actionable exit tests. | learning | 1.1.0 | `/plugin install syllabus-architect --marketplace Freixanet/skills` |
-| [`youtube-signal-filter`](skills/youtube-signal-filter) | Filters YouTube videos and channels by credibility, rigour and actionability; separates real signal from clickbait and sales hype. | learning | 1.1.0 | `/plugin install youtube-signal-filter --marketplace Freixanet/skills` |
+| [`youtube-signal-filter`](skills/youtube-signal-filter) | Filters YouTube videos and channels by credibility, rigour and actionability; separates real signal from clickbait and sales hype. | learning | 1.2.0 | `/plugin install youtube-signal-filter --marketplace Freixanet/skills` |
 <!-- catalog:end -->
 
 ## Instalación
