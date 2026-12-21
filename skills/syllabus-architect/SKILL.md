@@ -4,6 +4,7 @@ description: Designs the most effective, reliable and useful study syllabus, cur
 license: MIT
 metadata:
   summary: Designs evidence-based study syllabi and roadmaps from zero to expert, with strict dependency graphs, verified resources and actionable exit tests.
+  summary_es: Diseña temarios y hojas de ruta de cero a experto con grafo estricto de dependencias, recursos verificados y pruebas de salida accionables.
   version: "1.1.0"
   category: learning
   keywords: "syllabus, curriculum, roadmap, study plan, learning path, self-study, education"

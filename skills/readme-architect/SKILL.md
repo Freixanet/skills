@@ -14,6 +14,7 @@ description: >-
 license: MIT
 metadata:
   summary: Works out who a README is for, then writes, audits or fixes it using only facts it can back up from the repository.
+  summary_es: Deduce para quién es un README y lo redacta, audita o corrige usando solo datos respaldados por el repositorio.
   version: "1.0.0"
   category: development
   keywords: "readme, github, documentation, profile readme, open source, agents.md, technical writing"

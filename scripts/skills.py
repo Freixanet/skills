@@ -37,18 +37,30 @@ LICENSE = "MIT"
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
 MAX_NAME, MAX_DESCRIPTION, MAX_SUMMARY = 64, 1024, 160
-CATEGORIES = {"thinking", "writing", "productivity", "design", "development", "business", "learning"}
+CATEGORIES = {
+    "thinking": "pensamiento",
+    "writing": "escritura",
+    "productivity": "productividad",
+    "design": "diseño",
+    "development": "desarrollo",
+    "business": "negocio",
+    "learning": "aprendizaje",
+}
 
 READMES = {
     ROOT / "README.md": {
         "empty": "_No skills published yet. The first ones are on their way._",
         "header": "| Skill | What it does | Category | Version | Claude Code | Claude.ai |",
         "download": "Download",
+        "summary_key": "summary",
+        "categories": {k: k for k in CATEGORIES},
     },
     ROOT / "README.es.md": {
         "empty": "_Todavía no hay skills publicadas. Las primeras están en camino._",
         "header": "| Skill | Qué hace | Categoría | Versión | Claude Code | Claude.ai |",
         "download": "Descargar",
+        "summary_key": "summary_es",
+        "categories": CATEGORIES,
     },
 }
 START, END = "<!-- catalog:start -->", "<!-- catalog:end -->"
@@ -115,11 +127,15 @@ def validate(dirname: str, fm: dict) -> list[str]:
     if not isinstance(meta, dict):
         errs.append("'metadata' must be a mapping")
         return errs
-    summary = meta.get("summary")
-    if not isinstance(summary, str) or not summary.strip():
-        errs.append("'metadata.summary' is required (one line for the catalog)")
-    elif len(summary) > MAX_SUMMARY:
-        errs.append(f"'metadata.summary' is {len(summary)} chars, max {MAX_SUMMARY}")
+    for field, note in (
+        ("summary", "one line for the catalog"),
+        ("summary_es", "one line in Spanish for README.es.md"),
+    ):
+        value = meta.get(field)
+        if not isinstance(value, str) or not value.strip():
+            errs.append(f"'metadata.{field}' is required ({note})")
+        elif len(value) > MAX_SUMMARY:
+            errs.append(f"'metadata.{field}' is {len(value)} chars, max {MAX_SUMMARY}")
     if not SEMVER_RE.match(str(meta.get("version", ""))):
         errs.append("'metadata.version' must be semver, e.g. \"1.0.0\" (quoted)")
     if meta.get("category") not in CATEGORIES:
@@ -162,16 +178,21 @@ def marketplace(skills: list[dict]) -> str:
     return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
 
 
-def catalog_block(skills: list[dict], header: str, empty: str, download: str) -> str:
+def catalog_block(skills: list[dict], cfg: dict) -> str:
     if not skills:
-        body = empty
+        body = cfg["empty"]
     else:
-        rows = [header, "| --- | --- | --- | --- | --- | --- |"]
+        rows = [cfg["header"], "| --- | --- | --- | --- | --- | --- |"]
         for s in skills:
             fm, meta = s["fm"], s["fm"]["metadata"]
             n = fm["name"]
-            summary = meta["summary"].replace("|", "\\|")
-            rows.append(f"| [`{n}`](skills/{n}) | {summary} | {meta['category']} | {meta['version']} | `/plugin install {n} --marketplace {REPO}` | [{download}](https://github.com/{REPO}/raw/main/downloads/{n}.zip) |")
+            summary = meta[cfg["summary_key"]].replace("|", "\\|")
+            category = cfg["categories"][meta["category"]]
+            rows.append(
+                f"| [`{n}`](skills/{n}) | {summary} | {category} | {meta['version']} "
+                f"| `/plugin install {n} --marketplace {REPO}` "
+                f"| [{cfg['download']}](https://github.com/{REPO}/raw/main/downloads/{n}.zip) |"
+            )
         body = "\n".join(rows)
     return f"{START}\n{body}\n{END}"
 
@@ -182,7 +203,7 @@ def render_readme(path: Path, skills: list[dict]) -> str:
     pattern = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
     if not pattern.search(text):
         raise SystemExit(f"{path.name}: catalog markers not found")
-    block = catalog_block(skills, cfg["header"], cfg["empty"], cfg["download"])
+    block = catalog_block(skills, cfg)
     return pattern.sub(lambda _: block, text)
 
 

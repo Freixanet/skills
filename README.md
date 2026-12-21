@@ -5,8 +5,6 @@
 AI agent skills by [Marcos Freixanet](https://github.com/Freixanet). Each one is a focused set of instructions that teaches an agent to do one job well.
 
 [![Validate](https://github.com/Freixanet/skills/actions/workflows/validate.yml/badge.svg)](https://github.com/Freixanet/skills/actions/workflows/validate.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-8A2BE2.svg)](https://agentskills.io)
 
 Skills follow the open [Agent Skills](https://agentskills.io) format, so you can install them in Claude Code, Claude.ai, Codex, Cursor, Gemini CLI and any other agent that reads `SKILL.md`.
 
@@ -42,21 +40,26 @@ On older versions, add the marketplace first:
 /plugin install <skill-name>@freixanet-skills
 ```
 
-Run `/plugin marketplace update freixanet-skills` to get new versions.
+To update an installed skill to a new version (restart Claude Code afterwards to apply):
+
+```text
+/plugin marketplace update freixanet-skills
+/plugin update <skill-name>@freixanet-skills
+```
 
 ### Codex, Antigravity and other agents
 
-The whole pack installs with the [`skills`](https://github.com/vercel-labs/skills) CLI (Node.js 22.20+), which writes each skill where the agent reads it:
+Install with the [`skills`](https://github.com/vercel-labs/skills) CLI (Node.js 22.20+), which places each skill where the agent reads it:
 
 ```bash
-npx skills add Freixanet/skills --list                                              # see every skill
-npx skills add Freixanet/skills --skill '*' -a claude-code -a codex -a antigravity  # everything, three harnesses
-npx skills add Freixanet/skills --skill <name> -a codex                             # one skill, one harness
+npx skills add Freixanet/skills --list                                                    # see every skill
+npx skills add Freixanet/skills -g --skill '*' -a claude-code -a codex -a antigravity     # everything, three harnesses
+npx skills add Freixanet/skills -g --skill <name> -a codex                                # one skill, one harness
 ```
 
-Add `-g` to install for every project instead of only the current one. Antigravity global installs go to `~/.gemini/config/skills`, which the CLI handles for you.
+`-g` installs for every project (including `~/.gemini/config/skills` for Antigravity); omit `-g` to install only in the current project.
 
-It also works with any other agent the CLI supports, including Cursor, Gemini CLI and OpenCode: run `npx skills add Freixanet/skills` and pick from the list.
+It also works with any other agent the CLI supports, including Cursor, Gemini CLI and OpenCode: run `npx skills add Freixanet/skills -g` and pick from the list.
 
 ### Claude.ai and Claude Desktop
 
@@ -68,36 +71,18 @@ Copy `skills/<skill-name>/` into your agent's skills folder, for example `~/.cla
 
 ## Use
 
-Once a skill is installed, ask for what you need in your own words. For example:
+Once a skill is installed, ask for what you need in your own words:
 
-- "Make me a study roadmap to learn SQL from scratch." → `syllabus-architect`
-- "Which YouTube videos on negotiation are worth watching?" → `youtube-signal-filter`
-- "Check this project's README against the code and fix what is wrong." → `readme-architect`
+- `"Make me a study roadmap to learn SQL from scratch."` → `syllabus-architect` returns a dependency-ordered module plan checked against reference curricula, with verified resources, workload hours and an exit test per module.
+- `"Which YouTube videos on negotiation are worth watching?"` → `youtube-signal-filter` asks for your preferred languages, filters candidates for practitioner credibility and sales funnels, and returns 3–5 picks with their blind spots plus notable discards.
+- `"Check this project's README against the code and fix what is wrong."` → `readme-architect` identifies who the README is for, orders unbacked or outdated claims by impact, and applies only the fixes that follow.
 
 ## How the skills are built
 
 - **One job per skill.** The `description` states what it does and the exact phrases that should trigger it, so the agent loads it only when it helps.
 - **Short instructions, details on demand.** `SKILL.md` holds the method; long references, templates and scripts sit beside it and are read only when needed.
 - **Versioned.** Every skill carries its own semantic version, and changes are recorded in the [changelog](CHANGELOG.md).
-- **Checked in CI.** Every push validates the frontmatter against the Agent Skills spec and verifies that the marketplace and this catalog match the skills on disk.
-
-## Repository layout
-
-```text
-skills/<name>/SKILL.md          the skill (plus optional references/, scripts/, assets/)
-.claude-plugin/marketplace.json Claude Code marketplace, generated
-downloads/<name>.zip            upload format for Claude.ai, generated
-scripts/skills.py               new · build · check · package
-templates/skill/                starting point for a new skill
-```
-
-`skills/<name>/SKILL.md` is the single source of truth. The marketplace file, the catalog above and the zip files are all generated from it. The script needs Python 3.9+ and PyYAML (`python3 -m pip install pyyaml`):
-
-```bash
-python3 scripts/skills.py new my-skill   # scaffold
-python3 scripts/skills.py build          # regenerate marketplace, catalog + zips
-python3 scripts/skills.py check          # what CI runs
-```
+- **Checked in CI.** Every push validates the frontmatter against the Agent Skills spec and verifies that the marketplace, this catalog and the download zips match the skills on disk. See [CONTRIBUTING.md](CONTRIBUTING.md) to add or validate a skill locally.
 
 ## Feedback
 
