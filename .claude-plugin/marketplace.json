@@ -7,6 +7,31 @@
   },
   "plugins": [
     {
+      "name": "readme-architect",
+      "description": "Works out who a README is for, then writes, audits or fixes it using only facts it can back up from the repository.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Marcos Freixanet"
+      },
+      "license": "MIT",
+      "category": "development",
+      "homepage": "https://github.com/Freixanet/skills/tree/main/skills/readme-architect",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/readme-architect"
+      ],
+      "keywords": [
+        "readme",
+        "github",
+        "documentation",
+        "profile readme",
+        "open source",
+        "agents.md",
+        "technical writing"
+      ]
+    },
+    {
       "name": "syllabus-architect",
       "description": "Designs evidence-based study syllabi and roadmaps from zero to expert, with strict dependency graphs, verified resources and actionable exit tests.",
       "version": "1.1.0",

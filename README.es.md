@@ -15,6 +15,7 @@ Siguen el formato abierto [Agent Skills](https://agentskills.io), así que puede
 <!-- catalog:start -->
 | Skill | Qué hace | Categoría | Versión | Claude Code | Claude.ai |
 | --- | --- | --- | --- | --- | --- |
+| [`readme-architect`](skills/readme-architect) | Works out who a README is for, then writes, audits or fixes it using only facts it can back up from the repository. | development | 1.0.0 | `/plugin install readme-architect --marketplace Freixanet/skills` | [Descargar](https://github.com/Freixanet/skills/raw/main/downloads/readme-architect.zip) |
 | [`syllabus-architect`](skills/syllabus-architect) | Designs evidence-based study syllabi and roadmaps from zero to expert, with strict dependency graphs, verified resources and actionable exit tests. | learning | 1.1.0 | `/plugin install syllabus-architect --marketplace Freixanet/skills` | [Descargar](https://github.com/Freixanet/skills/raw/main/downloads/syllabus-architect.zip) |
 | [`youtube-signal-filter`](skills/youtube-signal-filter) | Filters YouTube videos and channels by credibility, rigour and actionability; separates real signal from clickbait and sales hype. | learning | 1.2.0 | `/plugin install youtube-signal-filter --marketplace Freixanet/skills` | [Descargar](https://github.com/Freixanet/skills/raw/main/downloads/youtube-signal-filter.zip) |
 <!-- catalog:end -->
@@ -71,6 +72,7 @@ Con la skill instalada, pide lo que necesites con tus palabras. Por ejemplo:
 
 - «Hazme una hoja de ruta para aprender SQL desde cero.» → `syllabus-architect`
 - «¿Qué vídeos de YouTube sobre negociación merecen la pena?» → `youtube-signal-filter`
+- «Contrasta el README de este proyecto con el código y corrige lo que esté mal.» → `readme-architect`
 
 ## Cómo están hechas
 
