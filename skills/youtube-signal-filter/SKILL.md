@@ -4,6 +4,7 @@ description: Filters YouTube videos and channels on any topic for credible, reli
 license: MIT
 metadata:
   summary: Filters YouTube videos and channels by credibility, rigour and actionability; separates real signal from clickbait and sales hype.
+  summary_es: Filtra vídeos y canales de YouTube por credibilidad, rigor y ejecutabilidad; separa señal real de clickbait y humo comercial.
   version: "1.2.0"
   category: learning
   keywords: "youtube, curation, filtering, learning, quality, research"

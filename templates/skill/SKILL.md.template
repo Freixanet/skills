@@ -6,6 +6,7 @@ description: >-
 license: MIT
 metadata:
   summary: One line for the catalog table, max 160 characters.
+  summary_es: Una línea en español para el catálogo de README.es.md, máx. 160 caracteres.
   version: "1.0.0"
   category: productivity
   keywords: "keyword-one, keyword-two"
