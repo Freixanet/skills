@@ -2,13 +2,13 @@
 
 **English** · [Español](README.es.md)
 
-AI agent skills by [Marcos Freixanet](https://github.com/Freixanet). Each one is a focused, tested set of instructions that teaches an agent to do one job well.
+AI agent skills by [Marcos Freixanet](https://github.com/Freixanet). Each one is a focused set of instructions that teaches an agent to do one job well.
 
 [![Validate](https://github.com/Freixanet/skills/actions/workflows/validate.yml/badge.svg)](https://github.com/Freixanet/skills/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-8A2BE2.svg)](https://agentskills.io)
 
-Skills follow the open [Agent Skills](https://agentskills.io) format, so they work in Claude Code, Claude.ai, Codex, Cursor, Gemini CLI and any other agent that reads `SKILL.md`.
+Skills follow the open [Agent Skills](https://agentskills.io) format, so you can install them in Claude Code, Claude.ai, Codex, Cursor, Gemini CLI and any other agent that reads `SKILL.md`.
 
 ## Catalog
 
@@ -18,6 +18,11 @@ Skills follow the open [Agent Skills](https://agentskills.io) format, so they wo
 | [`syllabus-architect`](skills/syllabus-architect) | Designs evidence-based study syllabi and roadmaps from zero to expert, with strict dependency graphs, verified resources and actionable exit tests. | learning | 1.1.0 | `/plugin install syllabus-architect --marketplace Freixanet/skills` |
 | [`youtube-signal-filter`](skills/youtube-signal-filter) | Filters YouTube videos and channels by credibility, rigour and actionability; separates real signal from clickbait and sales hype. | learning | 1.2.0 | `/plugin install youtube-signal-filter --marketplace Freixanet/skills` |
 <!-- catalog:end -->
+
+**Before you choose**
+
+- `youtube-signal-filter` needs a model with live access to YouTube, such as Gemini or an assistant with YouTube tools. Without it, the skill can only judge what you paste.
+- `syllabus-architect` checks its plans with web search. Without it, the skill marks every resource as unverified.
 
 ## Install
 
@@ -54,11 +59,27 @@ It also works with any other agent the CLI supports, including Cursor, Gemini CL
 
 ### Claude.ai and Claude Desktop
 
-Download `<skill-name>.zip` from the [latest release](https://github.com/Freixanet/skills/releases/latest) and upload it in Claude's Skills settings.
+Build the zip files yourself (requires Git and Python 3.9+):
+
+```bash
+git clone https://github.com/Freixanet/skills
+cd skills
+python3 -m pip install pyyaml
+python3 scripts/skills.py package
+```
+
+Then upload `dist/<skill-name>.zip` in Claude's Skills settings.
 
 ### Manually
 
 Copy `skills/<skill-name>/` into your agent's skills folder, for example `~/.claude/skills/` for Claude Code.
+
+## Use
+
+Once a skill is installed, ask for what you need in your own words. For example:
+
+- "Make me a study roadmap to learn SQL from scratch." → `syllabus-architect`
+- "Which YouTube videos on negotiation are worth watching?" → `youtube-signal-filter`
 
 ## How the skills are built
 
@@ -76,7 +97,7 @@ scripts/skills.py               new · build · check · package
 templates/skill/                starting point for a new skill
 ```
 
-`skills/<name>/SKILL.md` is the single source of truth. The marketplace file, the catalog above and the release zips are all generated from it:
+`skills/<name>/SKILL.md` is the single source of truth. The marketplace file, the catalog above and the release zips are all generated from it. The script needs Python 3.9+ and PyYAML (`python3 -m pip install pyyaml`):
 
 ```bash
 python3 scripts/skills.py new my-skill   # scaffold
