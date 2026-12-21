@@ -59,7 +59,7 @@ También funciona con cualquier otro agente que soporte la CLI, incluidos Cursor
 
 ### Claude.ai y Claude Desktop
 
-Descarga el zip de la skill desde el [catálogo](#catálogo) y súbelo en los ajustes de Skills de Claude.
+Descarga el zip de la skill desde el [catálogo](#catálogo). En Claude, abre [Plugins](https://claude.ai/plugins), pulsa **Add** → **Upload plugin** y elige el zip. Si tu barra lateral aún muestra **Customize**, ve a **Customize > Skills > + > Create skill > Upload a skill**. La ejecución de código debe estar activada en **Settings > Capabilities**.
 
 ### A mano
 

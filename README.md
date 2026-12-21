@@ -59,7 +59,7 @@ It also works with any other agent the CLI supports, including Cursor, Gemini CL
 
 ### Claude.ai and Claude Desktop
 
-Download the skill's zip file from the [catalog](#catalog) and upload it in Claude's Skills settings.
+Download the skill's zip file from the [catalog](#catalog). In Claude, open [Plugins](https://claude.ai/plugins), click **Add** → **Upload plugin** and choose the zip. If your sidebar still shows **Customize**, go to **Customize > Skills > + > Create skill > Upload a skill** instead. Code execution must be enabled in **Settings > Capabilities**.
 
 ### Manually
 
