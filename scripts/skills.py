@@ -3,7 +3,7 @@
 
 Commands
   new <name>   Scaffold skills/<name>/SKILL.md from the template.
-  build        Regenerate .claude-plugin/marketplace.json and the README catalogs.
+  build        Regenerate the marketplace, the README catalogs and downloads/*.zip.
   check        Validate every skill and fail if generated files are out of date (CI).
   package      Write dist/<name>.zip for each skill (upload format for Claude.ai).
 
@@ -27,6 +27,7 @@ SKILLS_DIR = ROOT / "skills"
 TEMPLATE = ROOT / "templates" / "skill" / "SKILL.md.template"
 MARKETPLACE = ROOT / ".claude-plugin" / "marketplace.json"
 DIST = ROOT / "dist"
+DOWNLOADS = ROOT / "downloads"
 
 REPO = "Freixanet/skills"
 MARKETPLACE_NAME = "freixanet-skills"
@@ -41,11 +42,13 @@ CATEGORIES = {"thinking", "writing", "productivity", "design", "development", "b
 READMES = {
     ROOT / "README.md": {
         "empty": "_No skills published yet. The first ones are on their way._",
-        "header": "| Skill | What it does | Category | Version | Claude Code |",
+        "header": "| Skill | What it does | Category | Version | Claude Code | Claude.ai |",
+        "download": "Download",
     },
     ROOT / "README.es.md": {
         "empty": "_Todavía no hay skills publicadas. Las primeras están en camino._",
-        "header": "| Skill | Qué hace | Categoría | Versión | Claude Code |",
+        "header": "| Skill | Qué hace | Categoría | Versión | Claude Code | Claude.ai |",
+        "download": "Descargar",
     },
 }
 START, END = "<!-- catalog:start -->", "<!-- catalog:end -->"
@@ -159,16 +162,16 @@ def marketplace(skills: list[dict]) -> str:
     return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
 
 
-def catalog_block(skills: list[dict], header: str, empty: str) -> str:
+def catalog_block(skills: list[dict], header: str, empty: str, download: str) -> str:
     if not skills:
         body = empty
     else:
-        rows = [header, "| --- | --- | --- | --- | --- |"]
+        rows = [header, "| --- | --- | --- | --- | --- | --- |"]
         for s in skills:
             fm, meta = s["fm"], s["fm"]["metadata"]
             n = fm["name"]
             summary = meta["summary"].replace("|", "\\|")
-            rows.append(f"| [`{n}`](skills/{n}) | {summary} | {meta['category']} | {meta['version']} | `/plugin install {n} --marketplace {REPO}` |")
+            rows.append(f"| [`{n}`](skills/{n}) | {summary} | {meta['category']} | {meta['version']} | `/plugin install {n} --marketplace {REPO}` | [{download}](https://github.com/{REPO}/raw/main/downloads/{n}.zip) |")
         body = "\n".join(rows)
     return f"{START}\n{body}\n{END}"
 
@@ -179,7 +182,7 @@ def render_readme(path: Path, skills: list[dict]) -> str:
     pattern = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
     if not pattern.search(text):
         raise SystemExit(f"{path.name}: catalog markers not found")
-    block = catalog_block(skills, cfg["header"], cfg["empty"])
+    block = catalog_block(skills, cfg["header"], cfg["empty"], cfg["download"])
     return pattern.sub(lambda _: block, text)
 
 
@@ -188,6 +191,37 @@ def expected_outputs(skills: list[dict]) -> dict[Path, str]:
     for path in READMES:
         out[path] = render_readme(path, skills)
     return out
+
+
+def zip_entries(skill_dir: str) -> dict[str, bytes]:
+    folder = SKILLS_DIR / skill_dir
+    return {
+        f.relative_to(SKILLS_DIR).as_posix(): f.read_bytes()
+        for f in sorted(folder.rglob("*"))
+        if f.is_file() and f.name != ".DS_Store"
+    }
+
+
+def zip_is_current(path: Path, entries: dict[str, bytes]) -> bool:
+    """Compare contents, not bytes: compression can differ between machines."""
+    try:
+        with zipfile.ZipFile(path) as zf:
+            return {n: zf.read(n) for n in zf.namelist()} == entries
+    except (OSError, zipfile.BadZipFile):
+        return False
+
+
+def write_zip(path: Path, entries: dict[str, bytes]) -> None:
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as zf:
+        for name, data in entries.items():
+            zf.writestr(name, data)
+
+
+def stale_downloads(skills: list[dict]) -> list[Path]:
+    """Zips in downloads/ that are missing, outdated or left over from a removed skill."""
+    wanted = {DOWNLOADS / f"{s['dir']}.zip": zip_entries(s["dir"]) for s in skills}
+    stale = [p for p, entries in wanted.items() if not zip_is_current(p, entries)]
+    return stale + [p for p in sorted(DOWNLOADS.glob("*.zip")) if p not in wanted]
 
 
 # --------------------------------------------------------------------------- #
@@ -206,6 +240,13 @@ def cmd_build() -> None:
     for path, content in expected_outputs(skills).items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
+    DOWNLOADS.mkdir(exist_ok=True)
+    names = {s["dir"] for s in skills}
+    for path in stale_downloads(skills):
+        if path.stem in names:
+            write_zip(path, zip_entries(path.stem))
+        else:
+            path.unlink()
     print(f"Built catalog with {len(skills)} skill(s).")
 
 
@@ -216,6 +257,7 @@ def cmd_check() -> None:
         for p, content in expected_outputs(skills).items()
         if not p.is_file() or p.read_text(encoding="utf-8") != content
     ]
+    stale += [str(p.relative_to(ROOT)) for p in stale_downloads(skills)]
     if stale:
         print("Out of date (run: python3 scripts/skills.py build):", *stale, sep="\n  ", file=sys.stderr)
         sys.exit(1)
@@ -228,12 +270,8 @@ def cmd_package() -> None:
     for old in DIST.glob("*.zip"):
         old.unlink()
     for s in skills:
-        folder = SKILLS_DIR / s["dir"]
         target = DIST / f"{s['dir']}.zip"
-        with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as zf:
-            for f in sorted(folder.rglob("*")):
-                if f.is_file() and f.name != ".DS_Store":
-                    zf.write(f, f.relative_to(SKILLS_DIR))
+        write_zip(target, zip_entries(s["dir"]))
         print(f"dist/{target.name}")
     print(f"Packaged {len(skills)} skill(s).")
 

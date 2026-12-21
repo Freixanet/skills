@@ -13,10 +13,10 @@ Skills follow the open [Agent Skills](https://agentskills.io) format, so you can
 ## Catalog
 
 <!-- catalog:start -->
-| Skill | What it does | Category | Version | Claude Code |
-| --- | --- | --- | --- | --- |
-| [`syllabus-architect`](skills/syllabus-architect) | Designs evidence-based study syllabi and roadmaps from zero to expert, with strict dependency graphs, verified resources and actionable exit tests. | learning | 1.1.0 | `/plugin install syllabus-architect --marketplace Freixanet/skills` |
-| [`youtube-signal-filter`](skills/youtube-signal-filter) | Filters YouTube videos and channels by credibility, rigour and actionability; separates real signal from clickbait and sales hype. | learning | 1.2.0 | `/plugin install youtube-signal-filter --marketplace Freixanet/skills` |
+| Skill | What it does | Category | Version | Claude Code | Claude.ai |
+| --- | --- | --- | --- | --- | --- |
+| [`syllabus-architect`](skills/syllabus-architect) | Designs evidence-based study syllabi and roadmaps from zero to expert, with strict dependency graphs, verified resources and actionable exit tests. | learning | 1.1.0 | `/plugin install syllabus-architect --marketplace Freixanet/skills` | [Download](https://github.com/Freixanet/skills/raw/main/downloads/syllabus-architect.zip) |
+| [`youtube-signal-filter`](skills/youtube-signal-filter) | Filters YouTube videos and channels by credibility, rigour and actionability; separates real signal from clickbait and sales hype. | learning | 1.2.0 | `/plugin install youtube-signal-filter --marketplace Freixanet/skills` | [Download](https://github.com/Freixanet/skills/raw/main/downloads/youtube-signal-filter.zip) |
 <!-- catalog:end -->
 
 **Before you choose**
@@ -59,16 +59,7 @@ It also works with any other agent the CLI supports, including Cursor, Gemini CL
 
 ### Claude.ai and Claude Desktop
 
-Build the zip files yourself (requires Git and Python 3.9+):
-
-```bash
-git clone https://github.com/Freixanet/skills
-cd skills
-python3 -m pip install pyyaml
-python3 scripts/skills.py package
-```
-
-Then upload `dist/<skill-name>.zip` in Claude's Skills settings.
+Download the skill's zip file from the [catalog](#catalog) and upload it in Claude's Skills settings.
 
 ### Manually
 
@@ -93,15 +84,16 @@ Once a skill is installed, ask for what you need in your own words. For example:
 ```text
 skills/<name>/SKILL.md          the skill (plus optional references/, scripts/, assets/)
 .claude-plugin/marketplace.json Claude Code marketplace, generated
+downloads/<name>.zip            upload format for Claude.ai, generated
 scripts/skills.py               new · build · check · package
 templates/skill/                starting point for a new skill
 ```
 
-`skills/<name>/SKILL.md` is the single source of truth. The marketplace file, the catalog above and the release zips are all generated from it. The script needs Python 3.9+ and PyYAML (`python3 -m pip install pyyaml`):
+`skills/<name>/SKILL.md` is the single source of truth. The marketplace file, the catalog above and the zip files are all generated from it. The script needs Python 3.9+ and PyYAML (`python3 -m pip install pyyaml`):
 
 ```bash
 python3 scripts/skills.py new my-skill   # scaffold
-python3 scripts/skills.py build          # regenerate marketplace + catalog
+python3 scripts/skills.py build          # regenerate marketplace, catalog + zips
 python3 scripts/skills.py check          # what CI runs
 ```
 
