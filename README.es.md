@@ -2,13 +2,13 @@
 
 [English](README.md) · **Español**
 
-Skills para agentes de IA creadas por [Marcos Freixanet](https://github.com/Freixanet). Cada una es un conjunto de instrucciones acotado y probado que enseña a un agente a hacer bien un trabajo concreto.
+Skills para agentes de IA creadas por [Marcos Freixanet](https://github.com/Freixanet). Cada una es un conjunto de instrucciones acotado que enseña a un agente a hacer bien un trabajo concreto.
 
 [![Validate](https://github.com/Freixanet/skills/actions/workflows/validate.yml/badge.svg)](https://github.com/Freixanet/skills/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-8A2BE2.svg)](https://agentskills.io)
 
-Siguen el formato abierto [Agent Skills](https://agentskills.io), así que funcionan en Claude Code, Claude.ai, Codex, Cursor, Gemini CLI y cualquier agente que lea `SKILL.md`.
+Siguen el formato abierto [Agent Skills](https://agentskills.io), así que puedes instalarlas en Claude Code, Claude.ai, Codex, Cursor, Gemini CLI y cualquier agente que lea `SKILL.md`.
 
 ## Catálogo
 
@@ -18,6 +18,11 @@ Siguen el formato abierto [Agent Skills](https://agentskills.io), así que funci
 | [`syllabus-architect`](skills/syllabus-architect) | Designs evidence-based study syllabi and roadmaps from zero to expert, with strict dependency graphs, verified resources and actionable exit tests. | learning | 1.1.0 | `/plugin install syllabus-architect --marketplace Freixanet/skills` |
 | [`youtube-signal-filter`](skills/youtube-signal-filter) | Filters YouTube videos and channels by credibility, rigour and actionability; separates real signal from clickbait and sales hype. | learning | 1.2.0 | `/plugin install youtube-signal-filter --marketplace Freixanet/skills` |
 <!-- catalog:end -->
+
+**Antes de elegir**
+
+- `youtube-signal-filter` necesita un modelo con acceso en vivo a YouTube, como Gemini o un asistente con herramientas de YouTube. Sin él, solo puede valorar lo que pegues.
+- `syllabus-architect` contrasta sus planes con búsqueda web. Sin ella, marca todos los recursos como no verificados.
 
 ## Instalación
 
@@ -54,11 +59,27 @@ También funciona con cualquier otro agente que soporte la CLI, incluidos Cursor
 
 ### Claude.ai y Claude Desktop
 
-Descarga `<nombre-skill>.zip` de la [última release](https://github.com/Freixanet/skills/releases/latest) y súbelo en los ajustes de Skills de Claude.
+Genera tú los archivos zip (necesitas Git y Python 3.9 o posterior):
+
+```bash
+git clone https://github.com/Freixanet/skills
+cd skills
+python3 -m pip install pyyaml
+python3 scripts/skills.py package
+```
+
+Después, sube `dist/<nombre-skill>.zip` en los ajustes de Skills de Claude.
 
 ### A mano
 
 Copia `skills/<nombre-skill>/` en la carpeta de skills de tu agente, por ejemplo `~/.claude/skills/` en Claude Code.
+
+## Uso
+
+Con la skill instalada, pide lo que necesites con tus palabras. Por ejemplo:
+
+- «Hazme una hoja de ruta para aprender SQL desde cero.» → `syllabus-architect`
+- «¿Qué vídeos de YouTube sobre negociación merecen la pena?» → `youtube-signal-filter`
 
 ## Cómo están hechas
 
@@ -76,7 +97,7 @@ scripts/skills.py               new · build · check · package
 templates/skill/                punto de partida para una skill nueva
 ```
 
-`skills/<nombre>/SKILL.md` es la única fuente de verdad. El marketplace, el catálogo de arriba y los zips de cada release se generan a partir de ella:
+`skills/<nombre>/SKILL.md` es la única fuente de verdad. El marketplace, el catálogo de arriba y los zips de cada release se generan a partir de ella. El script necesita Python 3.9 o posterior y PyYAML (`python3 -m pip install pyyaml`):
 
 ```bash
 python3 scripts/skills.py new mi-skill   # crear el esqueleto
